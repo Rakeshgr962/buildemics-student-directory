@@ -9,7 +9,7 @@ import { getSafeRedirectPath } from "@/lib/auth/redirects";
 export const metadata: Metadata = {
   title: "Create Account | Buildemics Student Directory",
   description:
-    "Create your Buildemics student account to configure privacy consent ahead of profile authoring.",
+    "Create your Buildemics account for school students exploring research and connecting with PhD researchers and academic mentors.",
 };
 
 interface RegisterPageProps {
@@ -32,7 +32,7 @@ export default async function RegisterPage({ searchParams }: RegisterPageProps) 
             as="h1"
             eyebrow="STUDENT ONBOARDING"
             heading="Create your Buildemics account"
-            description="Register with your email or GitHub account. A private, unpublished profile record is initialized automatically for your account."
+            description="Join Buildemics, connecting school students exploring research with PhD researchers and academic mentors. Register with email or GitHub to initialize a private, unpublished profile."
           />
 
           <Card variant="lavender" className="space-y-3 p-5">

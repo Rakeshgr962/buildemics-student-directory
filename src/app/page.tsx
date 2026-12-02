@@ -94,8 +94,8 @@ export default async function HomePage() {
               Meet the next generation of researchers.
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              Buildemics connects school students exploring meaningful questions
-              with PhD researchers and mentors. Create your account now,
+              Buildemics connects school students exploring research with PhD
+              researchers and academic mentors. Create your account now,
               configure your privacy consent, and prepare to build your research
               profile.
             </p>
@@ -174,7 +174,7 @@ export default async function HomePage() {
             headingId="directory-contents-heading"
             eyebrow="INSIDE THE DIRECTORY"
             heading="What student profiles will cover"
-            description="Buildemics connects school students with PhD mentors around active inquiry rather than generic resumes, giving mentors clear context on how a student thinks and works."
+            description="Buildemics connects school students exploring research with PhD researchers and academic mentors around active inquiry rather than generic resumes."
           />
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -300,7 +300,7 @@ export default async function HomePage() {
                 </span>
               </div>
               <span className="text-xs text-muted">
-                Profile authoring opens in Phase 3
+                Profile creation opening soon
               </span>
             </div>
 
@@ -379,7 +379,7 @@ export default async function HomePage() {
                           </p>
                           <p className="text-xs text-muted">
                             Optional supporting artifact or resume summary
-                            (arrives in Phase 3)
+                            (available once profile creation opens)
                           </p>
                         </div>
                       </div>
@@ -399,7 +399,7 @@ export default async function HomePage() {
                       <div className="pb-3">
                         <dt className="text-xs text-muted">Seeking mentor</dt>
                         <dd className="mt-0.5 font-medium text-ink">
-                          PhD researcher or mentor in your field
+                          PhD researcher or academic mentor in your field
                         </dd>
                       </div>
                       <div className="py-3">

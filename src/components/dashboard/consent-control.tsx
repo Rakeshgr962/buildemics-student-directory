@@ -68,7 +68,7 @@ export function ConsentControl({
       setConsentUpdatedAt(result.consentUpdatedAt ?? null);
       setStatusMessage(
         updatedConsent
-          ? "Consent recorded. Your profile remains private and unpublished until Phase 3 publishing."
+          ? "Consent recorded. Your profile stays private until you choose to publish it."
           : "Consent withdrawn. Public visibility is immediately disabled."
       );
     });
@@ -112,7 +112,7 @@ export function ConsentControl({
                 Does not auto-publish:
               </strong>{" "}
               Turning consent on does not publish an empty or draft profile.
-              Your record stays private until you publish in Phase 3.
+              Your profile stays private until you choose to publish it.
             </li>
             <li>
               <strong className="font-medium text-ink">

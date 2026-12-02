@@ -9,7 +9,7 @@ import { getSafeRedirectPath } from "@/lib/auth/redirects";
 export const metadata: Metadata = {
   title: "Log in | Buildemics Student Directory",
   description:
-    "Sign in to your Buildemics account to manage privacy consent and prepare your student researcher profile.",
+    "Sign in to your Buildemics account to manage privacy consent and connect with PhD researchers and academic mentors.",
 };
 
 interface LoginPageProps {
@@ -32,7 +32,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
             as="h1"
             eyebrow="ACCOUNT ACCESS"
             heading="Sign in to Buildemics"
-            description="Access your private student workspace to review account status and manage public directory consent."
+            description="Access your private workspace on Buildemics—the platform connecting school students exploring research with PhD researchers and academic mentors."
           />
 
           <Card variant="lavender" className="space-y-3 p-5">

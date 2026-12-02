@@ -10,6 +10,10 @@ export const metadata: Metadata = {
   title: "Styleguide | Buildemics Student Directory",
   description:
     "Developer design system reference for Buildemics colors, typography, components, form controls, and spacing.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 const BRAND_COLORS = [
@@ -115,7 +119,7 @@ export default function StyleguidePage() {
       <div className="space-y-6 border-b border-border pb-10">
         <SectionHeading
           as="h1"
-          eyebrow="DESIGN SYSTEM REFERENCE · PHASE 1"
+          eyebrow="DESIGN SYSTEM REFERENCE"
           heading="Buildemics Styleguide"
           description="Developer reference for color tokens, typography scale, shared UI primitives, form focus states, and the 8px layout grid inside the 1120px container."
         />
@@ -275,7 +279,7 @@ export default function StyleguidePage() {
               </div>
               <div className="md:col-span-8">
                 <p className="text-sm text-muted">
-                  B.S. Candidate · Updated academic term reference
+                  School Student · Academic term metadata reference
                 </p>
               </div>
             </div>
@@ -490,7 +494,7 @@ export default function StyleguidePage() {
                   className="h-10 w-full rounded-input border border-border bg-white px-3 text-sm text-ink placeholder:text-muted focus:border-spark focus:outline-none focus:ring-2 focus:ring-spark/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spark"
                 />
                 <p className="text-xs text-muted">
-                  Static reference field (no authentication active in Phase 1)
+                  Static form control reference (preview only)
                 </p>
               </div>
 

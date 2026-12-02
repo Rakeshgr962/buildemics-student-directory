@@ -114,8 +114,8 @@ export default async function DashboardPage() {
             Welcome back, {displayName}.
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-muted">
-            Review your account details, profile publication status, and
-            directory consent preferences.
+            Review your account details, profile status, and public directory
+            consent for connecting with PhD researchers and academic mentors.
           </p>
         </div>
 
@@ -178,17 +178,17 @@ export default async function DashboardPage() {
           <Card variant="lavender" className="space-y-4 p-6">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-spark">
               <FilePlus2 className="h-4 w-4" aria-hidden="true" />
-              <span>Phase 3 · Next Step</span>
+              <span>Next profile step</span>
             </div>
             <div className="space-y-2">
               <h2 className="text-lg font-semibold text-ink">
-                Profile authoring &amp; resume parsing
+                Add your resume and projects
               </h2>
               <p className="text-sm leading-relaxed text-muted">
-                Guided profile creation—including academic background, research
-                questions, project summaries, and optional PDF resume
-                import—arrives in Phase 3. No profile fields have been published
-                yet.
+                Profile creation is the next step in setting up your Buildemics
+                presence. Resume and project uploads are not yet enabled—once
+                available, you will be able to structure your school background,
+                research interests, and project work before choosing to publish.
               </p>
             </div>
             <div className="pt-1">
