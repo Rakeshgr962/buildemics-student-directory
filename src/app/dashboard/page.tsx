@@ -17,6 +17,7 @@ export const metadata: Metadata = {
 
 interface ProfileSummary {
   id: string;
+  slug: string | null;
   name: string | null;
   status: "empty" | "draft" | "published";
   public_consent: boolean;
@@ -32,10 +33,41 @@ function getCompletionLabel(status: ProfileSummary["status"] | undefined): strin
     case "published":
       return "Published";
     case "draft":
-      return "Draft in progress";
+      return "Draft";
     case "empty":
     default:
-      return "Empty (not started)";
+      return "Empty";
+  }
+}
+
+function getProfileCardContent(status: ProfileSummary["status"] | undefined): {
+  heading: string;
+  description: string;
+  ctaLabel: string;
+} {
+  switch (status) {
+    case "published":
+      return {
+        heading: "Your profile is published",
+        description:
+          "Your student research profile is live in the directory. Open the studio to update details, test an AI preview, or unpublish anytime.",
+        ctaLabel: "Manage published profile",
+      };
+    case "draft":
+      return {
+        heading: "Continue your profile draft",
+        description:
+          "Your draft is saved privately. Review your research summary, skills, projects, and field visibility before publishing.",
+        ctaLabel: "Continue editing draft",
+      };
+    case "empty":
+    default:
+      return {
+        heading: "Add your resume and projects",
+        description:
+          "Upload a PDF resume or enter project notes to generate an editable draft with AI, or build your profile fields directly.",
+        ctaLabel: "Create your profile",
+      };
   }
 }
 
@@ -66,7 +98,7 @@ export default async function DashboardPage() {
   const { data: profile } = await supabase
     .from("profiles")
     .select(
-      "id, name, status, public_consent, consent_updated_at, is_public, is_researcher, created_at, updated_at"
+      "id, slug, name, status, public_consent, consent_updated_at, is_public, is_researcher, created_at, updated_at"
     )
     .eq("id", user.id)
     .maybeSingle<ProfileSummary>();
@@ -97,7 +129,9 @@ export default async function DashboardPage() {
     user.identities
   );
 
-  const completionLabel = getCompletionLabel(profile?.status);
+  const profileStatus = profile?.status ?? "empty";
+  const completionLabel = getCompletionLabel(profileStatus);
+  const profileCard = getProfileCardContent(profileStatus);
   const isPublic = profile?.is_public ?? false;
   const publicConsent = profile?.public_consent ?? false;
   const isResearcher = profile?.is_researcher ?? false;
@@ -176,25 +210,33 @@ export default async function DashboardPage() {
           </Card>
 
           <Card variant="lavender" className="space-y-4 p-6">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-spark">
-              <FilePlus2 className="h-4 w-4" aria-hidden="true" />
-              <span>Next profile step</span>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-spark">
+                <FilePlus2 className="h-4 w-4" aria-hidden="true" />
+                <span>Profile studio</span>
+              </div>
+              <Badge>{completionLabel}</Badge>
             </div>
             <div className="space-y-2">
               <h2 className="text-lg font-semibold text-ink">
-                Add your resume and projects
+                {profileCard.heading}
               </h2>
               <p className="text-sm leading-relaxed text-muted">
-                Profile creation is the next step in setting up your Buildemics
-                presence. Resume and project uploads are not yet enabled—once
-                available, you will be able to structure your school background,
-                research interests, and project work before choosing to publish.
+                {profileCard.description}
               </p>
+              {profile?.slug && isPublic ? (
+                <p className="text-xs font-medium text-deep">
+                  Directory slug: {profile.slug}
+                </p>
+              ) : null}
             </div>
-            <div className="pt-1">
-              <Button href="/#sample-profile" variant="secondary" size="sm">
-                Preview profile format
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <Button href="/dashboard/profile" variant="primary" size="sm">
+                {profileCard.ctaLabel}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+              <Button href="/#sample-profile" variant="secondary" size="sm">
+                Preview format
               </Button>
             </div>
           </Card>
