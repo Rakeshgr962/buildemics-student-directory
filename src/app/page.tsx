@@ -92,12 +92,7 @@ export default function HomePage() {
                 Explore students
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
-              <Button
-                href="/create-profile"
-                prefetch={false}
-                variant="secondary"
-                size="lg"
-              >
+              <Button href="/register" variant="secondary" size="lg">
                 Create your profile
               </Button>
             </div>
@@ -432,12 +427,7 @@ export default function HomePage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <Button
-                href="/create-profile"
-                prefetch={false}
-                variant="primary"
-                size="lg"
-              >
+              <Button href="/register" variant="primary" size="lg">
                 Create your profile
               </Button>
               <Button href="/styleguide" variant="secondary" size="lg">
