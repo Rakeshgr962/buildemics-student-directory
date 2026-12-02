@@ -12,8 +12,8 @@ export function Footer() {
             buildemics<span className="text-spark">.</span>
           </Link>
           <p className="text-sm leading-relaxed text-muted">
-            An academic directory introducing emerging student researchers,
-            active investigations, and project artifacts to PhD mentors.
+            An academic directory connecting school students, active
+            investigations, and project work with PhD researchers and mentors.
           </p>
         </div>
 
@@ -37,7 +37,7 @@ export function Footer() {
             </Link>
           </nav>
           <p className="text-xs text-muted">
-            Phase 1 foundation · Design system &amp; static profile preview
+            Account &amp; consent foundation · Student researcher directory
           </p>
         </div>
       </div>

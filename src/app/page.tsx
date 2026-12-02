@@ -13,56 +13,71 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { createClient } from "@/lib/supabase/server";
 
 const DIRECTORY_CONTENTS = [
   {
     icon: BookOpen,
     title: "Research Questions & Disciplines",
     detail:
-      "Focused problem statements paired with primary and secondary fields, from computational biology to empirical economics.",
+      "Focused problem statements paired with primary and secondary academic interests across STEM, social sciences, and the humanities.",
   },
   {
     icon: Code2,
     title: "Active Projects & Written Outputs",
     detail:
-      "Concise project summaries referencing prototypes, literature syntheses, curated datasets, or technical drafts.",
+      "Concise project summaries referencing experiments, working prototypes, essays, datasets, or technical write-ups.",
   },
   {
     icon: Microscope,
     title: "Methodological & Technical Preparation",
     detail:
-      "Relevant coursework, analytical methods, laboratory tools, and programming environments used in practice.",
+      "Relevant school coursework, analytical methods, laboratory exposure, and programming skills practiced so far.",
   },
   {
     icon: Compass,
     title: "PhD Mentorship Readiness",
     detail:
-      "Academic standing, weekly availability, and the specific stage of inquiry where mentor guidance is most helpful.",
+      "Current grade level, weekly availability, and the specific stage of inquiry where mentor guidance helps most.",
   },
 ];
 
 const WORKFLOW_STEPS = [
   {
     step: "01",
-    title: "Define a focused question",
+    title: "Create an account & set consent",
     detail:
-      "Students state the question guiding their current reading or experimentation in clear academic language, paired with concise subject tags.",
+      "Join with email or GitHub to initialize a private, unpublished profile record. Public directory consent starts off by default.",
   },
   {
     step: "02",
-    title: "Document concrete work",
+    title: "Build your research profile",
     detail:
-      "Each profile connects narrative context to real artifacts—such as a benchmark write-up, code repository, dataset, or draft manuscript.",
+      "Guided profile authoring in the next phase will let students organize their school background, research interests, and project work.",
   },
   {
     step: "03",
-    title: "Signal mentorship goals",
+    title: "Connect with PhD mentors",
     detail:
-      "Students specify their weekly commitment and what kind of feedback they seek from PhD researchers or faculty advisors.",
+      "Once you grant consent and publish your profile, PhD researchers and academic mentors will be able to discover your work.",
   },
 ];
 
-export default function HomePage() {
+async function getIsAuthenticated(): Promise<boolean> {
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    return Boolean(user);
+  } catch {
+    return false;
+  }
+}
+
+export default async function HomePage() {
+  const isAuthenticated = await getIsAuthenticated();
+
   return (
     <div className="mx-auto max-w-container px-4 py-12 sm:px-6 sm:py-16">
       {/* Hero section */}
@@ -79,22 +94,33 @@ export default function HomePage() {
               Meet the next generation of researchers.
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              Discover students exploring meaningful questions, building research
-              projects and preparing to work alongside PhD mentors.
+              Buildemics connects school students exploring meaningful questions
+              with PhD researchers and mentors. Create your account now,
+              configure your privacy consent, and prepare to build your research
+              profile.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Button
-                href="/directory"
-                prefetch={false}
-                variant="primary"
-                size="lg"
-              >
-                Explore students
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
-              <Button href="/register" variant="secondary" size="lg">
-                Create your profile
-              </Button>
+              {isAuthenticated ? (
+                <>
+                  <Button href="/dashboard" variant="primary" size="lg">
+                    Go to dashboard
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Button>
+                  <Button href="#sample-profile" variant="secondary" size="lg">
+                    Preview profile format
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button href="/register" variant="primary" size="lg">
+                    Create an account
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Button>
+                  <Button href="/login" variant="secondary" size="lg">
+                    Sign in
+                  </Button>
+                </>
+              )}
             </div>
           </div>
 
@@ -102,33 +128,33 @@ export default function HomePage() {
             <Card className="p-6">
               <div className="flex items-center justify-between gap-2 border-b border-border pb-4">
                 <h2 className="text-sm font-semibold text-ink">
-                  Directory Scope
+                  Platform Overview
                 </h2>
-                <Badge>Phase 1 Preview</Badge>
+                <Badge>Accounts &amp; Consent Live</Badge>
               </div>
               <dl className="divide-y divide-border text-sm">
                 <div className="flex flex-col gap-1 py-3 sm:flex-row sm:justify-between sm:gap-4">
-                  <dt className="text-muted">Contributors</dt>
+                  <dt className="text-muted">Students</dt>
                   <dd className="font-medium text-ink sm:text-right">
-                    Undergraduate &amp; pre-doctoral students
+                    School students exploring research
                   </dd>
                 </div>
                 <div className="flex flex-col gap-1 py-3 sm:flex-row sm:justify-between sm:gap-4">
                   <dt className="text-muted">Mentors</dt>
                   <dd className="font-medium text-ink sm:text-right">
-                    PhD researchers &amp; lab advisors
+                    PhD researchers &amp; academic mentors
                   </dd>
                 </div>
                 <div className="flex flex-col gap-1 py-3 sm:flex-row sm:justify-between sm:gap-4">
-                  <dt className="text-muted">Profile format</dt>
+                  <dt className="text-muted">Available now</dt>
                   <dd className="font-medium text-ink sm:text-right">
-                    Questions, artifacts &amp; preparation
+                    Student accounts &amp; explicit consent
                   </dd>
                 </div>
                 <div className="flex flex-col gap-1 pt-3 sm:flex-row sm:justify-between sm:gap-4">
-                  <dt className="text-muted">Current stage</dt>
+                  <dt className="text-muted">Coming next</dt>
                   <dd className="font-medium text-deep sm:text-right">
-                    Design system &amp; layout preview
+                    Guided profile creation &amp; directory
                   </dd>
                 </div>
               </dl>
@@ -147,20 +173,23 @@ export default function HomePage() {
           <SectionHeading
             headingId="directory-contents-heading"
             eyebrow="INSIDE THE DIRECTORY"
-            heading="What the directory contains"
-            description="Buildemics organizes student records around active inquiry rather than generic resumes, giving mentors direct context on how a student thinks and works."
+            heading="What student profiles will cover"
+            description="Buildemics connects school students with PhD mentors around active inquiry rather than generic resumes, giving mentors clear context on how a student thinks and works."
           />
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <Card variant="lavender" className="flex flex-col justify-between p-6 lg:col-span-4">
+            <Card
+              variant="lavender"
+              className="flex flex-col justify-between p-6 lg:col-span-4"
+            >
               <div className="space-y-4">
                 <h3 className="text-lg font-semibold text-ink">
                   Built for academic substance
                 </h3>
                 <p className="text-sm leading-relaxed text-ink">
-                  Instead of broad personal taglines, every student profile
-                  centers on a real investigation in progress and the methods
-                  behind it.
+                  Instead of generic social bios, every student profile centers
+                  on a real question in progress, concrete projects, and clear
+                  mentorship goals.
                 </p>
                 <div className="space-y-3 border-t border-lilac/35 pt-4 text-sm">
                   <div>
@@ -171,10 +200,10 @@ export default function HomePage() {
                     </p>
                   </div>
                   <div>
-                    <p className="font-medium text-deep">For students</p>
+                    <p className="font-medium text-deep">For school students</p>
                     <p className="text-muted">
-                      Present ongoing projects clearly—even before a first
-                      journal publication.
+                      Present your curiosity and ongoing work clearly—starting
+                      with your account and privacy controls today.
                     </p>
                   </div>
                 </div>
@@ -185,7 +214,7 @@ export default function HomePage() {
                   href="#sample-profile"
                   className="inline-flex items-center gap-1.5 rounded-input text-sm font-medium text-deep transition-colors hover:text-spark"
                 >
-                  Inspect sample profile below
+                  Inspect profile format below
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
@@ -195,10 +224,7 @@ export default function HomePage() {
               {DIRECTORY_CONTENTS.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div
-                    key={item.title}
-                    className="flex items-start gap-4 p-6"
-                  >
+                  <div key={item.title} className="flex items-start gap-4 p-6">
                     <Icon
                       className="mt-0.5 h-5 w-5 shrink-0 text-spark"
                       aria-hidden="true"
@@ -227,9 +253,9 @@ export default function HomePage() {
         <div className="space-y-8">
           <SectionHeading
             headingId="workflow-heading"
-            eyebrow="PROFILE WORKFLOW"
-            heading="How student profiles work"
-            description="Every entry follows a structured three-step format so mentors can review research fit quickly."
+            eyebrow="HOW BUILDEMICS WORKS"
+            heading="From account setup to research profile"
+            description="We are launching with secure accounts and explicit privacy consent before opening guided profile creation."
           />
 
           <Card className="grid grid-cols-1 divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
@@ -250,7 +276,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Sample researcher profile preview */}
+      {/* Profile format template preview */}
       <section
         id="sample-profile"
         aria-labelledby="sample-profile-heading"
@@ -259,9 +285,9 @@ export default function HomePage() {
         <div className="space-y-8">
           <SectionHeading
             headingId="sample-profile-heading"
-            eyebrow="DESIGN PREVIEW"
-            heading="Sample researcher profile preview"
-            description="A static layout mockup illustrating how a student entry will appear. All details below are fictional placeholder data rather than a real public profile."
+            eyebrow="PROFILE FORMAT PREVIEW"
+            heading="How a student profile is structured"
+            description="An illustrative format template showing how student entries will appear once profile authoring launches. No real student or institutional records are displayed."
           />
 
           <Card className="overflow-hidden">
@@ -269,23 +295,23 @@ export default function HomePage() {
               <div className="flex items-center gap-2 text-xs font-medium text-ink">
                 <Info className="h-4 w-4 shrink-0 text-spark" aria-hidden="true" />
                 <span>
-                  Design Preview — Fictional placeholder data (not a real public
-                  profile)
+                  Illustrative Layout Template — Placeholder structure only (no
+                  real member data)
                 </span>
               </div>
               <span className="text-xs text-muted">
-                Static Phase 1 specification
+                Profile authoring opens in Phase 3
               </span>
             </div>
 
             <div className="p-6 sm:p-8">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-                  <Avatar name="Nadia Okafor" size="lg" />
+                  <Avatar name="Student Researcher" size="lg" />
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center gap-2.5">
                       <h3 className="text-xl font-semibold tracking-tight text-ink">
-                        Nadia Okafor
+                        Student Profile Template
                       </h3>
                       <Badge variant="researcher">
                         <GraduationCap
@@ -296,19 +322,19 @@ export default function HomePage() {
                       </Badge>
                     </div>
                     <p className="text-sm text-muted">
-                      B.S. Candidate in Computational Biology · Class of 2027 ·
-                      Northbridge University (Fictional Placeholder)
+                      School Student · Grade Level &amp; School · Primary
+                      Research Area
                     </p>
                     <div className="flex flex-wrap gap-2 pt-1">
-                      <Badge>Protein Structure</Badge>
-                      <Badge>Graph Neural Networks</Badge>
-                      <Badge>Cryo-EM Analysis</Badge>
+                      <Badge>Research Topic</Badge>
+                      <Badge>Methodology</Badge>
+                      <Badge>Core Skill</Badge>
                     </div>
                   </div>
                 </div>
 
                 <span className="self-start rounded-input border border-border bg-chalk px-3 py-1 text-xs font-medium text-muted">
-                  Sample Record · #B-0142
+                  Format Preview
                 </span>
               </div>
 
@@ -319,9 +345,9 @@ export default function HomePage() {
                       Primary Research Question
                     </p>
                     <p className="text-base font-medium leading-relaxed text-ink">
-                      &ldquo;How can SE(3)-equivariant graph representations
-                      improve side-chain packing accuracy on medium-resolution
-                      cryo-EM density maps?&rdquo;
+                      &ldquo;Your central research question goes here—concise,
+                      specific, and framed around what you want to investigate
+                      with a PhD mentor.&rdquo;
                     </p>
                   </div>
 
@@ -330,17 +356,16 @@ export default function HomePage() {
                       Project Summary
                     </p>
                     <p className="text-sm leading-relaxed text-muted">
-                      Developing a reproducible benchmark comparing standard
-                      message-passing neural networks against
-                      rotation-equivariant architectures across 1,200 curated
-                      protein complexes. Current validation measures chi-1 and
-                      chi-2 rotamer recovery under controlled missing-atom noise.
+                      A brief overview of your independent project, experiment,
+                      or study: what problem you explored, which methods or
+                      tools you used, and what questions you want to examine
+                      next.
                     </p>
                   </div>
 
                   <div className="space-y-2">
                     <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
-                      Sample Attached Artifact
+                      Attached Artifact Slot
                     </p>
                     <div className="flex flex-col justify-between gap-3 rounded-input border border-border bg-chalk p-4 sm:flex-row sm:items-center">
                       <div className="flex items-start gap-3">
@@ -350,16 +375,16 @@ export default function HomePage() {
                         />
                         <div className="space-y-0.5">
                           <p className="text-sm font-medium text-ink">
-                            Rotamer Recovery Benchmark Note (Draft v0.3)
+                            Project Write-up, Code Link, or Technical Note
                           </p>
                           <p className="text-xs text-muted">
-                            Placeholder artifact preview · Live document uploads
-                            arrive in a later phase
+                            Optional supporting artifact or resume summary
+                            (arrives in Phase 3)
                           </p>
                         </div>
                       </div>
                       <Badge className="self-start sm:self-center">
-                        Technical Note
+                        Artifact Preview
                       </Badge>
                     </div>
                   </div>
@@ -374,7 +399,7 @@ export default function HomePage() {
                       <div className="pb-3">
                         <dt className="text-xs text-muted">Seeking mentor</dt>
                         <dd className="mt-0.5 font-medium text-ink">
-                          PhD candidate or postdoc in structural ML
+                          PhD researcher or mentor in your field
                         </dd>
                       </div>
                       <div className="py-3">
@@ -382,19 +407,19 @@ export default function HomePage() {
                           Weekly availability
                         </dt>
                         <dd className="mt-0.5 font-medium text-ink">
-                          10–12 hours per week
+                          School-term hours you specify
                         </dd>
                       </div>
                       <div className="py-3">
                         <dt className="text-xs text-muted">Core toolkit</dt>
                         <dd className="mt-0.5 font-medium text-ink">
-                          Python, PyTorch, BioPython, ChimeraX
+                          Relevant subjects, tools &amp; languages
                         </dd>
                       </div>
                       <div className="pt-3">
-                        <dt className="text-xs text-muted">Record status</dt>
+                        <dt className="text-xs text-muted">Privacy default</dt>
                         <dd className="mt-0.5 font-medium text-deep">
-                          Design preview only
+                          Private until consent &amp; publication
                         </dd>
                       </div>
                     </dl>
@@ -412,27 +437,43 @@ export default function HomePage() {
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-xl space-y-2">
               <p className="text-xs font-semibold uppercase tracking-[0.08em] text-spark">
-                JOIN THE DIRECTORY
+                ACCOUNT &amp; CONSENT FOUNDATION
               </p>
               <h2
                 id="final-cta-heading"
                 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl"
               >
-                Ready to share your research path?
+                {isAuthenticated
+                  ? "Manage your account and consent."
+                  : "Create your Buildemics account."}
               </h2>
               <p className="text-base leading-relaxed text-muted">
-                Prepare your research question, project notes, and mentorship
-                goals as we build toward the live student directory.
+                {isAuthenticated
+                  ? "Your account is active and private by default. Review your status and manage directory consent from your dashboard."
+                  : "Join now with email or GitHub to set your privacy preferences and get ready for guided research profile creation."}
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <Button href="/register" variant="primary" size="lg">
-                Create your profile
-              </Button>
-              <Button href="/styleguide" variant="secondary" size="lg">
-                View styleguide
-              </Button>
+              {isAuthenticated ? (
+                <>
+                  <Button href="/dashboard" variant="primary" size="lg">
+                    Go to dashboard
+                  </Button>
+                  <Button href="/styleguide" variant="secondary" size="lg">
+                    View styleguide
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button href="/register" variant="primary" size="lg">
+                    Create an account
+                  </Button>
+                  <Button href="/login" variant="secondary" size="lg">
+                    Sign in
+                  </Button>
+                </>
+              )}
             </div>
           </div>
         </Card>
