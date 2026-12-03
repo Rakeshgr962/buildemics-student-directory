@@ -212,8 +212,8 @@ export default async function OpenGraphImage({ params }: OpenGraphImageProps) {
                 </div>
               ))}
             </div>
-            <div style={{ fontSize: 18, color: "#687078" }}>
-              /students/{profile.slug}
+            <div style={{ display: "flex", fontSize: 18, color: "#687078" }}>
+              {`/students/${profile.slug}`}
             </div>
           </div>
         </div>
