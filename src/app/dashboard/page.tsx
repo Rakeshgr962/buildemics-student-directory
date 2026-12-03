@@ -67,10 +67,10 @@ function getProfileCardContent(status: ProfileSummary["status"] | undefined): {
     case "empty":
     default:
       return {
-        heading: "Add your resume and projects",
+        heading: "Build your research profile",
         description:
-          "Upload a PDF resume or enter project notes to generate an editable draft with AI, or build your profile fields directly.",
-        ctaLabel: "Create your profile",
+          "Upload a PDF resume for an AI-assisted draft preview or enter your school background, research questions, and projects directly. Review every field before publishing.",
+        ctaLabel: "Build your profile",
       };
   }
 }

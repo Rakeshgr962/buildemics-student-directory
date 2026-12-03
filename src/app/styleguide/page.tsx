@@ -83,12 +83,12 @@ const BRAND_COLORS = [
 ];
 
 const AVATAR_SAMPLES = [
-  "Nadia Okafor",
-  "David Chen",
-  "Sofia Alvarez",
-  "Kieran Patel",
-  "Mei-Ling Zhou",
-  "Lucas Weber",
+  "Student Researcher",
+  "Alex Rivera",
+  "Samira Khan",
+  "Jordan Lee",
+  "Priya Nair",
+  "Taylor Brooks",
 ];
 
 const SPACING_TOKENS = [
@@ -383,15 +383,15 @@ export default function StyleguidePage() {
               </p>
               <div className="flex flex-wrap items-end gap-6">
                 <div className="flex flex-col items-center gap-2">
-                  <Avatar name="Nadia Okafor" size="sm" />
+                  <Avatar name="Student Researcher" size="sm" />
                   <span className="text-xs font-medium text-muted">sm</span>
                 </div>
                 <div className="flex flex-col items-center gap-2">
-                  <Avatar name="Nadia Okafor" size="md" />
+                  <Avatar name="Student Researcher" size="md" />
                   <span className="text-xs font-medium text-muted">md</span>
                 </div>
                 <div className="flex flex-col items-center gap-2">
-                  <Avatar name="Nadia Okafor" size="lg" />
+                  <Avatar name="Student Researcher" size="lg" />
                   <span className="text-xs font-medium text-muted">lg</span>
                 </div>
               </div>
@@ -472,7 +472,7 @@ export default function StyleguidePage() {
                 <input
                   id="sg-full-name"
                   type="text"
-                  placeholder="e.g. Nadia Okafor"
+                  placeholder="e.g. Student Name"
                   className="h-10 w-full rounded-input border border-border bg-white px-3 text-sm text-ink placeholder:text-muted focus:border-spark focus:outline-none focus:ring-2 focus:ring-spark/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spark"
                 />
                 <p className="text-xs text-muted">
@@ -485,12 +485,12 @@ export default function StyleguidePage() {
                   htmlFor="sg-academic-email"
                   className="block text-sm font-medium text-ink"
                 >
-                  Academic email
+                  Email address
                 </label>
                 <input
                   id="sg-academic-email"
                   type="email"
-                  placeholder="student@university.edu"
+                  placeholder="you@example.com"
                   className="h-10 w-full rounded-input border border-border bg-white px-3 text-sm text-ink placeholder:text-muted focus:border-spark focus:outline-none focus:ring-2 focus:ring-spark/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spark"
                 />
                 <p className="text-xs text-muted">

@@ -181,7 +181,7 @@ export function Navbar({ initialUser }: NavbarProps) {
               <Button href="/login" variant="ghost" size="sm">
                 Log in
               </Button>
-              <Button href="/register" variant="primary" size="sm">
+              <Button href="/login" variant="primary" size="sm">
                 Create profile
               </Button>
             </>
@@ -268,7 +268,7 @@ export function Navbar({ initialUser }: NavbarProps) {
                   Log in
                 </Button>
                 <Button
-                  href="/register"
+                  href="/login"
                   variant="primary"
                   className="w-full"
                   onClick={closeMenu}

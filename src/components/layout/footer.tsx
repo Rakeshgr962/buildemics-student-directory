@@ -12,8 +12,8 @@ export function Footer() {
             buildemics<span className="text-spark">.</span>
           </Link>
           <p className="text-sm leading-relaxed text-muted">
-            An academic directory connecting school students exploring research
-            with PhD researchers and academic mentors.
+            An academic directory connecting high school students in Grades
+            9–12 exploring research with PhD researchers and academic mentors.
           </p>
         </div>
 
@@ -29,14 +29,14 @@ export function Footer() {
               Directory
             </Link>
             <Link
-              href="/styleguide"
+              href="/login"
               className="rounded-input py-1 text-muted transition-colors hover:text-ink"
             >
-              Styleguide
+              Create profile
             </Link>
           </nav>
           <p className="text-xs text-muted">
-            Account &amp; consent foundation · Student researcher directory
+            Grades 9–12 student researcher directory · Consent-first publishing
           </p>
         </div>
       </div>

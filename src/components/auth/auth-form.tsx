@@ -235,7 +235,7 @@ export function AuthForm({ mode, nextPath, initialError }: AuthFormProps) {
                 aria-describedby={
                   fieldErrors.fullName ? "auth-name-error" : undefined
                 }
-                placeholder="e.g. Nadia Okafor"
+                placeholder="e.g. Student Name"
                 disabled={isSubmitting || isOAuthLoading}
                 className="h-10 w-full rounded-input border border-border bg-white px-3 text-sm text-ink placeholder:text-muted focus:border-spark focus:outline-none focus:ring-2 focus:ring-spark/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spark disabled:bg-chalk disabled:opacity-60"
               />
@@ -268,7 +268,7 @@ export function AuthForm({ mode, nextPath, initialError }: AuthFormProps) {
               }}
               aria-invalid={Boolean(fieldErrors.email)}
               aria-describedby={fieldErrors.email ? "auth-email-error" : undefined}
-              placeholder="you@university.edu"
+              placeholder="you@example.com"
               disabled={isSubmitting || isOAuthLoading}
               className="h-10 w-full rounded-input border border-border bg-white px-3 text-sm text-ink placeholder:text-muted focus:border-spark focus:outline-none focus:ring-2 focus:ring-spark/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spark disabled:bg-chalk disabled:opacity-60"
             />
