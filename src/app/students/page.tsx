@@ -25,10 +25,14 @@ export const metadata: Metadata = {
   title: "Student Directory | Buildemics Student Directory",
   description:
     "Browse published school student researchers by school, grade, skills, and research interests.",
+  alternates: {
+    canonical: "/students",
+  },
   openGraph: {
     title: "Student Directory | Buildemics",
     description:
       "Discover published school students exploring research and connecting with academic mentors.",
+    url: "/students",
   },
   robots: {
     index: true,

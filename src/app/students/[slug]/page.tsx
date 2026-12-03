@@ -16,6 +16,8 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { fetchPublicProfileBySlug } from "@/lib/directory/public-queries";
 import { isSafeHttpUrl } from "@/lib/profile/schema";
+import { buildProfileJsonLd, serializeJsonLd } from "@/lib/seo/profile-jsonld";
+import { getSiteUrl } from "@/lib/seo/site-url";
 
 export const dynamic = "force-dynamic";
 
@@ -48,6 +50,7 @@ export async function generateMetadata({
   }
 
   const displayName = profile.name ?? "Student Researcher";
+  const canonicalPath = `/students/${encodeURIComponent(profile.slug)}`;
   const description =
     profile.headline ||
     profile.summary?.slice(0, 160) ||
@@ -56,9 +59,14 @@ export async function generateMetadata({
   return {
     title: `${displayName} | Buildemics Student Directory`,
     description,
+    alternates: {
+      canonical: canonicalPath,
+    },
     openGraph: {
       title: `${displayName} | Buildemics`,
       description,
+      url: canonicalPath,
+      type: "profile",
     },
     robots: {
       index: true,
@@ -100,8 +108,18 @@ export default async function StudentProfilePage({
       })
     : null;
 
+  const profileJsonLd = buildProfileJsonLd(
+    profile,
+    getSiteUrl(),
+    safeExternalLinks.map((item) => item.url)
+  );
+
   return (
     <div className="mx-auto max-w-container px-4 py-12 sm:px-6 sm:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(profileJsonLd) }}
+      />
       <div className="space-y-8">
         <div>
           <Link
