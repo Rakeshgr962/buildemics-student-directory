@@ -38,7 +38,7 @@ export function buildProfileJsonLd(
   }
 
   if (profile.school) {
-    personEntity.affiliation = {
+    personEntity.alumniOf = {
       "@type": "EducationalOrganization",
       name: profile.school,
     };

@@ -9,6 +9,15 @@ const nextConfig: NextConfig = {
       process.env.SUPABASE_PUBLISHABLE_KEY ??
       "",
   },
+  async redirects() {
+    return [
+      {
+        source: "/directory",
+        destination: "/students",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

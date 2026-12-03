@@ -135,6 +135,7 @@ export async function fetchPublicDirectory(
           researchTopics: parsedCard.data.research_topics,
           researchCount: parsedCard.data.research_count,
           projectsCount: parsedCard.data.projects_count,
+          isResearcher: parsedCard.data.is_researcher,
           publishedAt: parsedCard.data.published_at,
         });
       }
@@ -253,6 +254,7 @@ export async function fetchPublicProfileBySlug(
       research,
       projects,
       links,
+      isResearcher: parsedProfile.data.is_researcher,
       publishedAt: parsedProfile.data.published_at,
     };
   } catch {

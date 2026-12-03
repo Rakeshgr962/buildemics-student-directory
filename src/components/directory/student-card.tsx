@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, FolderGit2 } from "lucide-react";
+import { ResearcherBadge } from "@/components/directory/researcher-badge";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -43,6 +44,11 @@ export function StudentCard({ student }: StudentCardProps) {
             </h2>
             {affiliation ? (
               <p className="truncate text-xs text-muted">{affiliation}</p>
+            ) : null}
+            {student.isResearcher ? (
+              <div className="pt-1">
+                <ResearcherBadge />
+              </div>
             ) : null}
           </div>
         </div>

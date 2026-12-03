@@ -33,6 +33,7 @@ export interface PublicDirectoryCard {
   researchTopics: string[];
   researchCount: number;
   projectsCount: number;
+  isResearcher: boolean;
   publishedAt: string | null;
 }
 
@@ -82,6 +83,7 @@ export interface PublicStudentProfile {
   research: PublicResearchItem[];
   projects: PublicProjectItem[];
   links: PublicProfileLinks;
+  isResearcher: boolean;
   publishedAt: string | null;
 }
 
@@ -125,6 +127,7 @@ export const rawDirectoryCardSchema = z.object({
   research_topics: stringListField,
   research_count: z.coerce.number().int().min(0).catch(0),
   projects_count: z.coerce.number().int().min(0).catch(0),
+  is_researcher: z.boolean().optional().default(false),
   published_at: nullableText,
 });
 
@@ -184,6 +187,7 @@ export const rawPublicProfileSchema = z.object({
   research: z.unknown(),
   projects: z.unknown(),
   links: z.unknown(),
+  is_researcher: z.boolean().optional().default(false),
   published_at: nullableText,
 });
 

@@ -1,17 +1,12 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
   Code2,
   Compass,
-  FileText,
-  Info,
   Microscope,
-  Users,
 } from "lucide-react";
 import { StudentCard } from "@/components/directory/student-card";
-import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -60,38 +55,42 @@ async function getIsAuthenticated(): Promise<boolean> {
   }
 }
 
-function HomeDirectorySkeleton() {
+function FeaturedStudentsSkeleton() {
   return (
-    <div
-      className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+    <section
       aria-busy="true"
-      aria-label="Loading published student profiles"
+      aria-label="Loading featured students"
+      className="border-t border-border py-14 sm:py-16"
     >
-      {Array.from({ length: 3 }).map((_, index) => (
-        <Card key={index} className="space-y-4 p-6">
-          <div className="flex items-center gap-3.5">
-            <div className="h-10 w-10 shrink-0 animate-pulse rounded-full bg-lavender" />
-            <div className="flex-1 space-y-2">
-              <div className="h-4 w-36 animate-pulse rounded bg-border/70" />
-              <div className="h-3 w-28 animate-pulse rounded bg-border/50" />
-            </div>
-          </div>
-          <div className="h-4 w-full animate-pulse rounded bg-border/60" />
-          <div className="space-y-2">
-            <div className="h-3.5 w-full animate-pulse rounded bg-border/40" />
-            <div className="h-3.5 w-4/5 animate-pulse rounded bg-border/40" />
-          </div>
-        </Card>
-      ))}
-    </div>
+      <div className="space-y-8">
+        <div className="space-y-2">
+          <div className="h-3.5 w-40 animate-pulse rounded bg-lavender" />
+          <div className="h-8 w-56 animate-pulse rounded bg-border/70" />
+        </div>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {Array.from({ length: 3 }).map((_, index) => (
+            <Card key={index} className="space-y-4 p-6">
+              <div className="flex items-center gap-3.5">
+                <div className="h-10 w-10 shrink-0 animate-pulse rounded-full bg-lavender" />
+                <div className="flex-1 space-y-2">
+                  <div className="h-4 w-36 animate-pulse rounded bg-border/70" />
+                  <div className="h-3 w-28 animate-pulse rounded bg-border/50" />
+                </div>
+              </div>
+              <div className="h-4 w-full animate-pulse rounded bg-border/60" />
+              <div className="space-y-2">
+                <div className="h-3.5 w-full animate-pulse rounded bg-border/40" />
+                <div className="h-3.5 w-4/5 animate-pulse rounded bg-border/40" />
+              </div>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
-async function HomeFeaturedDirectorySection({
-  isAuthenticated,
-}: {
-  isAuthenticated: boolean;
-}) {
+async function FeaturedStudentsSection() {
   const { result, error } = await fetchPublicDirectory({
     query: null,
     school: null,
@@ -103,88 +102,43 @@ async function HomeFeaturedDirectorySection({
     pageSize: 3,
   });
 
-  if (error) {
-    return (
-      <Card className="p-6 sm:p-8">
-        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <div className="space-y-1">
-            <h3 className="text-base font-semibold text-ink">
-              Public student profiles are temporarily unavailable
-            </h3>
-            <p className="text-sm text-muted">
-              Open the directory page to browse published high school student
-              researchers.
-            </p>
-          </div>
-          <Button href="/directory" variant="secondary" size="sm">
-            Explore students
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
-        </div>
-      </Card>
-    );
-  }
-
-  if (result.items.length === 0) {
-    return (
-      <Card variant="lavender" className="p-6 sm:p-8">
-        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <div className="max-w-xl space-y-1.5">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-spark">
-              <Users className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Public Directory</span>
-            </div>
-            <h3 className="text-base font-semibold text-ink">
-              No student profiles are published yet
-            </h3>
-            <p className="text-sm leading-relaxed text-muted">
-              Profiles appear here only after a student in Grades 9–12 grants
-              explicit public directory consent and publishes their profile.
-            </p>
-          </div>
-          <Button
-            href={isAuthenticated ? "/dashboard/profile" : "/login"}
-            variant="primary"
-            size="sm"
-          >
-            {isAuthenticated ? "Build your profile" : "Create profile"}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
-        </div>
-      </Card>
-    );
+  if (error || result.items.length === 0) {
+    return null;
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {result.items.map((student) => (
-        <StudentCard key={student.slug} student={student} />
-      ))}
-    </div>
+    <section
+      aria-labelledby="featured-students-heading"
+      className="border-t border-border py-14 sm:py-16"
+    >
+      <div className="space-y-8">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <SectionHeading
+            headingId="featured-students-heading"
+            eyebrow="PUBLIC STUDENT DIRECTORY"
+            heading="Featured students"
+            description="Explore published high school researchers—with Buildemics Researchers highlighted first."
+          />
+          <div className="shrink-0">
+            <Button href="/students" variant="secondary" size="sm">
+              Explore students
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {result.items.map((student) => (
+            <StudentCard key={student.slug} student={student} />
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
 export default async function HomePage() {
-  const [isAuthenticated, directorySnapshot] = await Promise.all([
-    getIsAuthenticated(),
-    fetchPublicDirectory({
-      query: null,
-      school: null,
-      grade: null,
-      skill: null,
-      research: null,
-      sort: "recent",
-      page: 1,
-      pageSize: 1,
-    }),
-  ]);
-
-  const featuredStudent = directorySnapshot.result.items[0] ?? null;
-  const featuredAffiliation = featuredStudent
-    ? [featuredStudent.grade, featuredStudent.school]
-        .filter((value): value is string => Boolean(value))
-        .join(" · ")
-    : "Grade 11 · [School]";
+  const isAuthenticated = await getIsAuthenticated();
 
   return (
     <div className="mx-auto max-w-container px-4 py-12 sm:px-6 sm:py-16">
@@ -213,7 +167,7 @@ export default async function HomePage() {
                     Go to dashboard
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Button>
-                  <Button href="/directory" variant="secondary" size="lg">
+                  <Button href="/students" variant="secondary" size="lg">
                     Explore students
                   </Button>
                 </>
@@ -223,7 +177,7 @@ export default async function HomePage() {
                     Create profile
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Button>
-                  <Button href="/directory" variant="secondary" size="lg">
+                  <Button href="/students" variant="secondary" size="lg">
                     Explore students
                   </Button>
                 </>
@@ -270,32 +224,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Live published student profiles */}
-      <section
-        aria-labelledby="featured-students-heading"
-        className="border-t border-border py-14 sm:py-16"
-      >
-        <div className="space-y-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <SectionHeading
-              headingId="featured-students-heading"
-              eyebrow="PUBLIC STUDENT DIRECTORY"
-              heading="Published student researchers"
-              description="Real, student-consented profiles currently published in the Buildemics directory."
-            />
-            <div className="shrink-0">
-              <Button href="/directory" variant="secondary" size="sm">
-                Explore students
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
-            </div>
-          </div>
-
-          <Suspense fallback={<HomeDirectorySkeleton />}>
-            <HomeFeaturedDirectorySection isAuthenticated={isAuthenticated} />
-          </Suspense>
-        </div>
-      </section>
+      {/* Featured students (hidden when no published profiles exist) */}
+      <Suspense fallback={<FeaturedStudentsSkeleton />}>
+        <FeaturedStudentsSection />
+      </Suspense>
 
       {/* What student profiles cover */}
       <section
@@ -344,16 +276,6 @@ export default async function HomePage() {
                   </div>
                 </div>
               </div>
-
-              <div className="pt-6">
-                <a
-                  href="#sample-profile"
-                  className="inline-flex items-center gap-1.5 rounded-input text-sm font-medium text-deep transition-colors hover:text-spark"
-                >
-                  Inspect profile format below
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </div>
             </Card>
 
             <Card className="divide-y divide-border lg:col-span-8">
@@ -378,177 +300,6 @@ export default async function HomePage() {
               })}
             </Card>
           </div>
-        </div>
-      </section>
-
-      {/* Featured profile or non-fictional format preview */}
-      <section
-        id="sample-profile"
-        aria-labelledby="sample-profile-heading"
-        className="border-t border-border py-14 sm:py-16"
-      >
-        <div className="space-y-8">
-          <SectionHeading
-            headingId="sample-profile-heading"
-            eyebrow={
-              featuredStudent ? "FEATURED STUDENT PROFILE" : "PROFILE FORMAT"
-            }
-            heading={
-              featuredStudent
-                ? "Featured student in the directory"
-                : "How a student profile is structured"
-            }
-            description={
-              featuredStudent
-                ? "A live, student-consented profile from the public Buildemics directory."
-                : "An example layout showing how Grades 9–12 student profiles are structured. No fabricated student names or schools are shown."
-            }
-          />
-
-          <Card className="overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-chalk px-6 py-3">
-              <div className="flex items-center gap-2 text-xs font-medium text-ink">
-                <Info
-                  className="h-4 w-4 shrink-0 text-spark"
-                  aria-hidden="true"
-                />
-                <span>
-                  {featuredStudent
-                    ? "Published Directory Profile — Publicly consented fields only"
-                    : "Example Profile Structure — Placeholder layout only (no fabricated student data)"}
-                </span>
-              </div>
-              {featuredStudent ? (
-                <Link
-                  href={`/students/${encodeURIComponent(featuredStudent.slug)}`}
-                  className="text-xs font-medium text-deep underline-offset-4 hover:text-spark hover:underline"
-                >
-                  View full profile
-                </Link>
-              ) : (
-                <span className="text-xs text-muted">Grades 9–12 format</span>
-              )}
-            </div>
-
-            <div className="p-6 sm:p-8">
-              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-                  <Avatar
-                    name={featuredStudent?.name ?? "Student Researcher"}
-                    size="lg"
-                  />
-                  <div className="space-y-2">
-                    <h3 className="text-xl font-semibold tracking-tight text-ink">
-                      {featuredStudent?.name ?? "Student Researcher"}
-                    </h3>
-                    {featuredAffiliation ? (
-                      <p className="text-sm text-muted">
-                        {featuredAffiliation}
-                      </p>
-                    ) : null}
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      {featuredStudent ? (
-                        <>
-                          {featuredStudent.researchTopics
-                            .slice(0, 2)
-                            .map((topic, idx) => (
-                              <Badge key={`${topic}-${idx}`}>{topic}</Badge>
-                            ))}
-                          {featuredStudent.skills.slice(0, 3).map((skill) => (
-                            <Badge key={skill}>{skill}</Badge>
-                          ))}
-                        </>
-                      ) : (
-                        <>
-                          <Badge>Research Topic</Badge>
-                          <Badge>Methodology</Badge>
-                          <Badge>Core Skill</Badge>
-                        </>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-8 grid grid-cols-1 gap-6 border-t border-border pt-6 lg:grid-cols-12">
-                <div className="space-y-6 lg:col-span-8">
-                  <div className="space-y-1.5">
-                    <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
-                      Research Headline
-                    </p>
-                    <p className="text-base font-medium leading-relaxed text-ink">
-                      {featuredStudent?.headline ??
-                        "[Concise headline summarizing the student's research focus or question]"}
-                    </p>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
-                      Research Overview
-                    </p>
-                    <p className="text-sm leading-relaxed text-muted">
-                      {featuredStudent?.summary ??
-                        "[Brief overview of independent projects, methods used, and what questions the student wants to explore with a PhD mentor.]"}
-                    </p>
-                  </div>
-
-                  <div className="flex items-start gap-3 rounded-input border border-border bg-chalk p-4">
-                    <FileText
-                      className="mt-0.5 h-4 w-4 shrink-0 text-muted"
-                      aria-hidden="true"
-                    />
-                    <div className="space-y-0.5">
-                      <p className="text-sm font-medium text-ink">
-                        {featuredStudent
-                          ? `${featuredStudent.researchCount} research ${
-                              featuredStudent.researchCount === 1
-                                ? "topic"
-                                : "topics"
-                            } · ${featuredStudent.projectsCount} ${
-                              featuredStudent.projectsCount === 1
-                                ? "project"
-                                : "projects"
-                            }`
-                          : "Research questions, projects, and optional links"}
-                      </p>
-                      <p className="text-xs text-muted">
-                        Students can hide school, grade, skills, research,
-                        projects, or links individually before publishing.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="lg:col-span-4">
-                  <Card variant="lavender" className="p-5">
-                    <h4 className="text-sm font-semibold text-ink">
-                      Mentorship Context
-                    </h4>
-                    <dl className="mt-4 divide-y divide-lilac/30 text-sm">
-                      <div className="pb-3">
-                        <dt className="text-xs text-muted">Audience</dt>
-                        <dd className="mt-0.5 font-medium text-ink">
-                          School students in Grades 9–12
-                        </dd>
-                      </div>
-                      <div className="py-3">
-                        <dt className="text-xs text-muted">Seeking mentor</dt>
-                        <dd className="mt-0.5 font-medium text-ink">
-                          PhD researcher or academic mentor
-                        </dd>
-                      </div>
-                      <div className="pt-3">
-                        <dt className="text-xs text-muted">Privacy default</dt>
-                        <dd className="mt-0.5 font-medium text-deep">
-                          Private until consent &amp; publication
-                        </dd>
-                      </div>
-                    </dl>
-                  </Card>
-                </div>
-              </div>
-            </div>
-          </Card>
         </div>
       </section>
 
@@ -581,7 +332,7 @@ export default async function HomePage() {
                   <Button href="/dashboard" variant="primary" size="lg">
                     Go to dashboard
                   </Button>
-                  <Button href="/directory" variant="secondary" size="lg">
+                  <Button href="/students" variant="secondary" size="lg">
                     Explore students
                   </Button>
                 </>
@@ -590,7 +341,7 @@ export default async function HomePage() {
                   <Button href="/login" variant="primary" size="lg">
                     Create profile
                   </Button>
-                  <Button href="/directory" variant="secondary" size="lg">
+                  <Button href="/students" variant="secondary" size="lg">
                     Explore students
                   </Button>
                 </>

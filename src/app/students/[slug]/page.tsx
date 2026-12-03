@@ -11,6 +11,8 @@ import {
   ShieldCheck,
   Wrench,
 } from "lucide-react";
+import { ResearcherBadge } from "@/components/directory/researcher-badge";
+import { ShareProfileButton } from "@/components/directory/share-profile-button";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -67,6 +69,11 @@ export async function generateMetadata({
       description,
       url: canonicalPath,
       type: "profile",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${displayName} | Buildemics`,
+      description,
     },
     robots: {
       index: true,
@@ -137,9 +144,12 @@ export default async function StudentProfilePage({
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
               <Avatar name={displayName} size="lg" />
               <div className="min-w-0 space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-spark">
-                  PUBLISHED STUDENT PROFILE
-                </p>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-spark">
+                    PUBLISHED STUDENT PROFILE
+                  </p>
+                  {profile.isResearcher ? <ResearcherBadge /> : null}
+                </div>
                 <h1 className="text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-3xl">
                   {displayName}
                 </h1>
@@ -154,14 +164,19 @@ export default async function StudentProfilePage({
               </div>
             </div>
 
-            {formattedPublishedAt ? (
-              <div className="shrink-0">
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              {formattedPublishedAt ? (
                 <Badge>
                   <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                   Published {formattedPublishedAt}
                 </Badge>
-              </div>
-            ) : null}
+              ) : null}
+              <ShareProfileButton
+                title={`${displayName} | Buildemics`}
+                text={profile.headline ?? `View ${displayName}'s research profile on Buildemics.`}
+                path={`/students/${encodeURIComponent(profile.slug)}`}
+              />
+            </div>
           </div>
         </Card>
 
