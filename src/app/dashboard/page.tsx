@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { ArrowRight, FilePlus2, GraduationCap } from "lucide-react";
+import { ArrowRight, CheckCircle2, Circle } from "lucide-react";
 import { ConsentControl } from "@/components/dashboard/consent-control";
 import { LogoutButton } from "@/components/dashboard/logout-button";
 import { Avatar } from "@/components/ui/avatar";
@@ -23,70 +23,14 @@ interface ProfileSummary {
   id: string;
   slug: string | null;
   name: string | null;
+  headline: string | null;
+  summary: string | null;
+  resume_path: string | null;
   status: "empty" | "draft" | "published";
   public_consent: boolean;
   consent_updated_at: string | null;
   is_public: boolean;
   is_researcher: boolean;
-  created_at: string;
-  updated_at: string;
-}
-
-function getCompletionLabel(status: ProfileSummary["status"] | undefined): string {
-  switch (status) {
-    case "published":
-      return "Published";
-    case "draft":
-      return "Draft";
-    case "empty":
-    default:
-      return "Empty";
-  }
-}
-
-function getProfileCardContent(status: ProfileSummary["status"] | undefined): {
-  heading: string;
-  description: string;
-  ctaLabel: string;
-} {
-  switch (status) {
-    case "published":
-      return {
-        heading: "Your profile is published",
-        description:
-          "Your student research profile is live in the directory. Open the studio to update details, test an AI preview, or unpublish anytime.",
-        ctaLabel: "Manage published profile",
-      };
-    case "draft":
-      return {
-        heading: "Continue your profile draft",
-        description:
-          "Your draft is saved privately. Review your research summary, skills, projects, and field visibility before publishing.",
-        ctaLabel: "Continue editing draft",
-      };
-    case "empty":
-    default:
-      return {
-        heading: "Build your research profile",
-        description:
-          "Upload a PDF resume for an AI-assisted draft preview or enter your school background, research questions, and projects directly. Review every field before publishing.",
-        ctaLabel: "Build your profile",
-      };
-  }
-}
-
-function getProviderLabel(
-  provider: unknown,
-  identities?: Array<{ provider?: string }>
-): string {
-  const primary =
-    typeof provider === "string"
-      ? provider
-      : identities?.[0]?.provider ?? "email";
-
-  if (primary === "github") return "GitHub OAuth";
-  if (primary === "email") return "Email & password";
-  return primary;
 }
 
 export default async function DashboardPage() {
@@ -102,7 +46,7 @@ export default async function DashboardPage() {
   const { data: profile } = await supabase
     .from("profiles")
     .select(
-      "id, slug, name, status, public_consent, consent_updated_at, is_public, is_researcher, created_at, updated_at"
+      "id, slug, name, headline, summary, resume_path, status, public_consent, consent_updated_at, is_public, is_researcher"
     )
     .eq("id", user.id)
     .maybeSingle<ProfileSummary>();
@@ -114,13 +58,7 @@ export default async function DashboardPage() {
       : typeof user.user_metadata?.name === "string" &&
           user.user_metadata.name.trim()
         ? user.user_metadata.name.trim()
-        : typeof user.user_metadata?.preferred_username === "string" &&
-            user.user_metadata.preferred_username.trim()
-          ? user.user_metadata.preferred_username.trim()
-          : typeof user.user_metadata?.user_name === "string" &&
-              user.user_metadata.user_name.trim()
-            ? user.user_metadata.user_name.trim()
-            : null;
+        : null;
 
   const displayName =
     profile?.name?.trim() ||
@@ -128,143 +66,190 @@ export default async function DashboardPage() {
     user.email?.split("@")[0] ||
     "Student Researcher";
 
-  const providerLabel = getProviderLabel(
-    user.app_metadata?.provider,
-    user.identities
-  );
-
-  const profileStatus = profile?.status ?? "empty";
-  const completionLabel = getCompletionLabel(profileStatus);
-  const profileCard = getProfileCardContent(profileStatus);
   const isPublic = profile?.is_public ?? false;
   const publicConsent = profile?.public_consent ?? false;
-  const isResearcher = profile?.is_researcher ?? false;
+  const hasResume = Boolean(profile?.resume_path);
+  const hasReviewedProfile =
+    profile?.status === "draft" ||
+    profile?.status === "published" ||
+    Boolean(profile?.headline?.trim() && profile?.summary?.trim());
+
+  const steps = [
+    {
+      num: 1,
+      title: "Consent",
+      detail: publicConsent
+        ? "Public directory consent is enabled."
+        : "Allow public listing before publishing.",
+      done: publicConsent,
+      href: "#consent-section",
+      cta: "Enable consent",
+    },
+    {
+      num: 2,
+      title: "Upload",
+      detail: hasResume
+        ? "PDF resume stored privately."
+        : "Upload a PDF resume or skip to enter details manually.",
+      done: hasResume,
+      href: "/dashboard/profile",
+      cta: "Upload resume",
+    },
+    {
+      num: 3,
+      title: "Review and edit",
+      detail: hasReviewedProfile
+        ? "Profile draft saved."
+        : "Generate an AI preview or fill out your research profile.",
+      done: hasReviewedProfile,
+      href: "/dashboard/profile",
+      cta: "Edit profile",
+    },
+    {
+      num: 4,
+      title: "Publish",
+      detail: isPublic
+        ? "Live in the student directory."
+        : "Publish when your profile and consent are ready.",
+      done: isPublic,
+      href: "/dashboard/profile",
+      cta: "Publish profile",
+    },
+  ];
+
+  const currentStep =
+    steps.find((step) => !step.done) ?? steps[steps.length - 1];
 
   return (
-    <div className="mx-auto max-w-container px-4 py-12 sm:px-6 sm:py-16">
-      {/* Header */}
-      <div className="flex flex-col justify-between gap-6 border-b border-border pb-8 sm:flex-row sm:items-end">
-        <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-spark">
-            PRIVATE STUDENT WORKSPACE
-          </p>
-          <h1 className="text-3xl font-semibold leading-[1.15] tracking-tight text-ink sm:text-4xl">
-            Welcome back, {displayName}.
-          </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-muted">
-            Review your account details, profile status, and public directory
-            consent for connecting with PhD researchers and academic mentors.
-          </p>
-        </div>
-
-        <div className="shrink-0">
-          <LogoutButton />
-        </div>
-      </div>
-
-      {/* Main workspace grid */}
-      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="space-y-6 lg:col-span-5">
-          <Card className="p-6">
-            <div className="flex items-start gap-4 border-b border-border pb-5">
-              <Avatar name={displayName} size="lg" />
-              <div className="min-w-0 space-y-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="truncate text-lg font-semibold text-ink">
-                    {displayName}
-                  </h2>
-                  {isResearcher ? (
-                    <Badge variant="researcher">
-                      <GraduationCap
-                        className="h-3.5 w-3.5"
-                        aria-hidden="true"
-                      />
-                      Researcher
-                    </Badge>
-                  ) : (
-                    <Badge>Student Member</Badge>
-                  )}
-                </div>
-                <p className="truncate text-sm text-muted">
-                  {user.email ?? "Authenticated account"}
-                </p>
+    <div className="mx-auto max-w-container px-4 py-10 sm:px-6 sm:py-14">
+      <div className="space-y-8">
+        {/* Header */}
+        <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-4">
+            <Avatar name={displayName} size="lg" />
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+                  {displayName}
+                </h1>
+                {profile?.is_researcher ? (
+                  <Badge variant="researcher">Buildemics Researcher</Badge>
+                ) : null}
               </div>
-            </div>
-
-            <dl className="divide-y divide-border text-sm">
-              <div className="flex flex-col gap-1 py-3 sm:flex-row sm:justify-between sm:gap-4">
-                <dt className="text-muted">Authentication</dt>
-                <dd className="font-medium text-ink sm:text-right">
-                  {providerLabel}
-                </dd>
-              </div>
-              <div className="flex flex-col gap-1 py-3 sm:flex-row sm:justify-between sm:gap-4">
-                <dt className="text-muted">Profile completion</dt>
-                <dd className="font-medium text-ink sm:text-right">
-                  {completionLabel}
-                </dd>
-              </div>
-              <div className="flex flex-col gap-1 pt-3 sm:flex-row sm:justify-between sm:gap-4">
-                <dt className="text-muted">Directory visibility</dt>
-                <dd className="font-medium text-deep sm:text-right">
-                  {isPublic ? "Public" : "Private (unpublished)"}
-                </dd>
-              </div>
-            </dl>
-          </Card>
-
-          <Card variant="lavender" className="space-y-4 p-6">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-spark">
-                <FilePlus2 className="h-4 w-4" aria-hidden="true" />
-                <span>Profile studio</span>
-              </div>
-              <Badge>{completionLabel}</Badge>
-            </div>
-            <div className="space-y-2">
-              <h2 className="text-lg font-semibold text-ink">
-                {profileCard.heading}
-              </h2>
-              <p className="text-sm leading-relaxed text-muted">
-                {profileCard.description}
+              <p className="text-sm text-muted">
+                {isPublic ? "Published in directory" : "Private (unpublished)"}
               </p>
-              {profile?.slug && isPublic ? (
-                <p className="text-xs font-medium text-deep">
-                  Directory slug: {profile.slug}
-                </p>
-              ) : null}
             </div>
-            <div className="flex flex-wrap items-center gap-2 pt-1">
-              <Button href="/dashboard/profile" variant="primary" size="sm">
-                {profileCard.ctaLabel}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            {isPublic && profile?.slug ? (
+              <Button
+                href={`/students/${encodeURIComponent(profile.slug)}`}
+                variant="secondary"
+                size="md"
+              >
+                View profile
               </Button>
-              {profile?.slug && isPublic ? (
-                <Button
-                  href={`/students/${encodeURIComponent(profile.slug)}`}
-                  variant="secondary"
-                  size="sm"
-                >
-                  View public profile
-                </Button>
-              ) : (
-                <Button href="/students" variant="secondary" size="sm">
-                  Browse directory
-                </Button>
-              )}
-            </div>
-          </Card>
+            ) : null}
+            <Button href={currentStep.href} variant="primary" size="md">
+              {isPublic ? "Edit profile" : currentStep.cta}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Button>
+            <LogoutButton />
+          </div>
         </div>
 
-        <div className="lg:col-span-7">
+        {/* 4-step workflow */}
+        <section aria-labelledby="steps-heading" className="space-y-4">
+          <h2 id="steps-heading" className="text-base font-semibold text-ink">
+            Profile checklist
+          </h2>
+          <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((step) => {
+              const isCurrent =
+                !step.done && step.num === currentStep.num;
+
+              return (
+                <li
+                  key={step.num}
+                  className={`flex flex-col justify-between rounded-card border p-5 ${
+                    isCurrent
+                      ? "border-spark bg-lavender"
+                      : "border-border bg-white"
+                  }`}
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-muted">
+                        Step {step.num}
+                      </span>
+                      {step.done ? (
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-deep">
+                          <CheckCircle2 className="h-4 w-4 text-spark" aria-hidden="true" />
+                          Done
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-muted">
+                          <Circle className="h-3.5 w-3.5" aria-hidden="true" />
+                          {isCurrent ? "Next" : "Pending"}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-base font-semibold text-ink">
+                      {step.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-muted">
+                      {step.detail}
+                    </p>
+                  </div>
+
+                  {isCurrent ? (
+                    <div className="pt-4">
+                      <Button
+                        href={step.href}
+                        variant="primary"
+                        size="sm"
+                        className="w-full"
+                      >
+                        {step.cta}
+                      </Button>
+                    </div>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+
+        {/* Consent control (Step 1) */}
+        <section id="consent-section">
           <ConsentControl
             initialConsent={publicConsent}
             initialIsPublic={isPublic}
             initialConsentUpdatedAt={profile?.consent_updated_at ?? null}
           />
-        </div>
+        </section>
+
+        {/* Clean studio summary without nested cards */}
+        <Card className="flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center">
+          <div className="space-y-1">
+            <h2 className="text-base font-semibold text-ink">
+              Profile studio
+            </h2>
+            <p className="text-sm text-muted">
+              Upload your PDF resume, review AI-extracted fields in a preview,
+              and control which fields appear publicly.
+            </p>
+          </div>
+          <div className="shrink-0">
+            <Button href="/dashboard/profile" variant="secondary" size="md">
+              Open studio
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          </div>
+        </Card>
       </div>
     </div>
   );
 }
-

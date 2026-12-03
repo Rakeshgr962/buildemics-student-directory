@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 export interface SectionHeadingProps {
-  eyebrow: string;
+  eyebrow?: string;
   heading: string;
   description?: string;
   headingId?: string;
@@ -27,9 +27,11 @@ export function SectionHeading({
 
   return (
     <div className={cn("space-y-2", className)}>
-      <p className="text-xs font-semibold uppercase tracking-[0.08em] text-spark">
-        {eyebrow}
-      </p>
+      {eyebrow ? (
+        <p className="text-xs font-semibold uppercase tracking-[0.08em] text-spark">
+          {eyebrow}
+        </p>
+      ) : null}
       <HeadingTag id={headingId} className={HEADING_CLASSES[as]}>
         {heading}
       </HeadingTag>
@@ -41,4 +43,3 @@ export function SectionHeading({
     </div>
   );
 }
-

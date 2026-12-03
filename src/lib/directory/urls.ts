@@ -6,6 +6,7 @@ export interface DirectoryHrefParams {
   grade?: string | null;
   skill?: string | null;
   research?: string | null;
+  researchersOnly?: boolean;
   sort?: DirectorySort;
   page?: number;
 }
@@ -28,6 +29,9 @@ export function buildDirectoryHref(params: DirectoryHrefParams): string {
   if (params.research && params.research.trim()) {
     sp.set("research", params.research.trim());
   }
+  if (params.researchersOnly) {
+    sp.set("researchers", "1");
+  }
   if (params.sort && params.sort !== "recent") {
     sp.set("sort", params.sort);
   }
@@ -46,6 +50,7 @@ export function hasActiveDirectoryFilters(query: PublicDirectoryQuery): boolean 
       query.grade ||
       query.skill ||
       query.research ||
+      query.researchersOnly ||
       query.sort !== "recent"
   );
 }

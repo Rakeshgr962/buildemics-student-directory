@@ -34,9 +34,8 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         <div className="space-y-6 lg:col-span-5">
           <SectionHeading
             as="h1"
-            eyebrow="ACCOUNT ACCESS"
             heading="Sign in to Buildemics"
-            description="Access your private workspace on Buildemics—the platform connecting school students exploring research with PhD researchers and academic mentors."
+            description="Access your private workspace for Grades 9–12 students exploring research with PhD mentors."
           />
 
           <Card variant="lavender" className="space-y-3 p-5">

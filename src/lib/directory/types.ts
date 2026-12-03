@@ -17,6 +17,7 @@ export interface PublicDirectoryQuery {
   grade: string | null;
   skill: string | null;
   research: string | null;
+  researchersOnly: boolean;
   sort: DirectorySort;
   page: number;
   pageSize: number;

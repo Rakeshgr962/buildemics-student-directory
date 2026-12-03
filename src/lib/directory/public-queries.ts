@@ -67,12 +67,19 @@ export function normalizeDirectoryPage(
 export function parseDirectorySearchParams(
   params: Record<string, string | string[] | undefined>
 ): PublicDirectoryQuery {
+  const researchersRaw = Array.isArray(params.researchers)
+    ? params.researchers[0]
+    : params.researchers;
+  const researchersOnly =
+    researchersRaw === "1" || researchersRaw === "true";
+
   return {
     query: cleanFilterParam(params.q, 120),
     school: cleanFilterParam(params.school, 160),
     grade: cleanFilterParam(params.grade, 60),
     skill: cleanFilterParam(params.skill, 60),
     research: cleanFilterParam(params.research, 120),
+    researchersOnly,
     sort: normalizeDirectorySort(params.sort),
     page: normalizeDirectoryPage(params.page),
     pageSize: DIRECTORY_PAGE_SIZE,
@@ -92,6 +99,9 @@ export async function fetchPublicDirectory(
 
   try {
     const supabase = createPublicClient();
+    const effectivePage = query.researchersOnly ? 1 : query.page;
+    const effectivePageSize = query.researchersOnly ? 24 : query.pageSize;
+
     const { data, error } = await supabase.rpc("get_public_directory", {
       p_query: query.query,
       p_school: query.school,
@@ -99,8 +109,8 @@ export async function fetchPublicDirectory(
       p_skill: query.skill,
       p_research: query.research,
       p_sort: query.sort,
-      p_page: query.page,
-      p_page_size: query.pageSize,
+      p_page: effectivePage,
+      p_page_size: effectivePageSize,
     });
 
     if (error) {
@@ -139,6 +149,24 @@ export async function fetchPublicDirectory(
           publishedAt: parsedCard.data.published_at,
         });
       }
+    }
+
+    if (query.researchersOnly) {
+      const researcherItems = items.filter((item) => item.isResearcher);
+      const totalCount = researcherItems.length;
+      const totalPages =
+        totalCount === 0 ? 0 : Math.ceil(totalCount / query.pageSize);
+      const start = (query.page - 1) * query.pageSize;
+      return {
+        result: {
+          items: researcherItems.slice(start, start + query.pageSize),
+          totalCount,
+          page: query.page,
+          pageSize: query.pageSize,
+          totalPages,
+        },
+        error: null,
+      };
     }
 
     return {

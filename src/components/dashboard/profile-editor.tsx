@@ -20,6 +20,7 @@ import {
   saveProfileDraftAction,
   unpublishProfileAction,
 } from "@/app/dashboard/profile/actions";
+import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -518,14 +519,11 @@ export function ProfileEditor({
         <div className="space-y-2">
           <Link
             href="/dashboard"
-            className="inline-flex items-center gap-1.5 rounded-input text-sm font-medium text-muted transition-colors hover:text-ink"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-input text-sm font-medium text-muted transition-colors hover:text-ink"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to dashboard
           </Link>
-          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-spark">
-            STUDENT PROFILE STUDIO
-          </p>
           <h1 className="text-3xl font-semibold leading-[1.15] tracking-tight text-ink sm:text-4xl">
             Edit your research profile
           </h1>
@@ -902,6 +900,9 @@ export function ProfileEditor({
         </Card>
       ) : null}
 
+      {/* Edit form + live directory card preview */}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="space-y-8 lg:col-span-8">
       {/* Core editable profile fields */}
       <Card className="p-6 sm:p-8">
         <div className="space-y-6">
@@ -1661,6 +1662,87 @@ export function ProfileEditor({
           </div>
         </div>
       </Card>
+        </div>
+
+        {/* Live directory card preview */}
+        <aside className="space-y-3 lg:col-span-4 lg:sticky lg:top-8 lg:self-start">
+          <div className="space-y-1">
+            <h2 className="text-sm font-semibold text-ink">
+              Live directory card preview
+            </h2>
+            <p className="text-xs text-muted">
+              Updates as you edit and hide fields.
+            </p>
+          </div>
+
+          <div className="rounded-card border border-border bg-white p-6">
+            <div className="space-y-4">
+              <div className="flex items-start gap-3">
+                <Avatar
+                  name={form.name?.trim() || "Student Researcher"}
+                  size="md"
+                />
+                <div className="min-w-0 space-y-0.5">
+                  <p className="truncate text-base font-semibold tracking-tight text-ink">
+                    {form.name?.trim() || "Student Researcher"}
+                  </p>
+                  {(() => {
+                    const visibleGrade = form.hidden_fields.includes("grade")
+                      ? null
+                      : form.grade?.trim() || null;
+                    const visibleSchool = form.hidden_fields.includes("school")
+                      ? null
+                      : form.school?.trim() || null;
+                    const line = [visibleGrade, visibleSchool]
+                      .filter(Boolean)
+                      .join(" · ");
+                    return line ? (
+                      <p className="truncate text-xs text-muted">{line}</p>
+                    ) : null;
+                  })()}
+                </div>
+              </div>
+
+              {form.headline?.trim() ? (
+                <p className="line-clamp-2 text-sm font-medium leading-snug text-ink">
+                  {form.headline.trim()}
+                </p>
+              ) : (
+                <p className="text-sm text-muted">
+                  Add a research headline to preview it here.
+                </p>
+              )}
+
+              {!form.hidden_fields.includes("research") &&
+              form.research[0]?.title?.trim() ? (
+                <p className="truncate text-xs text-muted">
+                  <span className="font-medium text-ink">Research:</span>{" "}
+                  {form.research[0].title.trim()}
+                </p>
+              ) : null}
+
+              {!form.hidden_fields.includes("skills") &&
+              form.skills.length > 0 ? (
+                <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                  {form.skills.slice(0, 3).map((skill) => (
+                    <span
+                      key={skill}
+                      className="inline-flex items-center rounded-input bg-chalk px-2.5 py-1 text-xs text-ink"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                  {form.skills.length > 3 ? (
+                    <span className="inline-flex items-center px-1.5 py-1 text-xs font-medium text-muted">
+                      +{form.skills.length - 3}
+                    </span>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </aside>
+      </div>
     </div>
   );
 }

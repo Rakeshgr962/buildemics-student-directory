@@ -34,9 +34,8 @@ export default async function RegisterPage({ searchParams }: RegisterPageProps) 
         <div className="space-y-6 lg:col-span-5">
           <SectionHeading
             as="h1"
-            eyebrow="STUDENT ONBOARDING"
             heading="Create your Buildemics account"
-            description="Join Buildemics, connecting school students exploring research with PhD researchers and academic mentors. Register with email or GitHub to initialize a private, unpublished profile."
+            description="Join Buildemics as a Grades 9–12 student exploring research with PhD mentors. Register with email or GitHub to start a private profile."
           />
 
           <Card variant="lavender" className="space-y-3 p-5">

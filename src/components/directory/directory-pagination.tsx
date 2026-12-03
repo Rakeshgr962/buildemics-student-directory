@@ -49,6 +49,7 @@ export function DirectoryPagination({
       grade: query.grade,
       skill: query.skill,
       research: query.research,
+      researchersOnly: query.researchersOnly,
       sort: query.sort,
       page: targetPage,
     });
@@ -74,7 +75,7 @@ export function DirectoryPagination({
         {prevPage ? (
           <Link
             href={pageHref(prevPage)}
-            className="inline-flex h-9 items-center gap-1 rounded-input border border-border bg-white px-3 text-sm font-medium text-ink transition-colors hover:border-lilac/60 hover:bg-lavender hover:text-deep"
+            className="inline-flex min-h-[44px] items-center gap-1 rounded-input border border-border bg-white px-3 text-sm font-medium text-ink transition-colors hover:border-spark hover:text-deep"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             Previous
@@ -82,7 +83,7 @@ export function DirectoryPagination({
         ) : (
           <span
             aria-disabled="true"
-            className="inline-flex h-9 items-center gap-1 rounded-input border border-border bg-white/60 px-3 text-sm font-medium text-muted opacity-50"
+            className="inline-flex min-h-[44px] items-center gap-1 rounded-input border border-border bg-white/60 px-3 text-sm font-medium text-muted opacity-50"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             Previous
@@ -94,7 +95,7 @@ export function DirectoryPagination({
             <span
               key={p}
               aria-current="page"
-              className="inline-flex h-9 min-w-[36px] items-center justify-center rounded-input border border-spark bg-spark px-3 text-sm font-medium text-white"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-input border border-spark bg-spark px-3 text-sm font-medium text-white"
             >
               {p}
             </span>
@@ -102,7 +103,7 @@ export function DirectoryPagination({
             <Link
               key={p}
               href={pageHref(p)}
-              className="inline-flex h-9 min-w-[36px] items-center justify-center rounded-input border border-border bg-white px-3 text-sm font-medium text-ink transition-colors hover:border-lilac/60 hover:bg-lavender hover:text-deep"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-input border border-border bg-white px-3 text-sm font-medium text-ink transition-colors hover:border-spark hover:text-deep"
             >
               {p}
             </Link>
@@ -112,7 +113,7 @@ export function DirectoryPagination({
         {nextPage ? (
           <Link
             href={pageHref(nextPage)}
-            className="inline-flex h-9 items-center gap-1 rounded-input border border-border bg-white px-3 text-sm font-medium text-ink transition-colors hover:border-lilac/60 hover:bg-lavender hover:text-deep"
+            className="inline-flex min-h-[44px] items-center gap-1 rounded-input border border-border bg-white px-3 text-sm font-medium text-ink transition-colors hover:border-spark hover:text-deep"
           >
             Next
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -120,7 +121,7 @@ export function DirectoryPagination({
         ) : (
           <span
             aria-disabled="true"
-            className="inline-flex h-9 items-center gap-1 rounded-input border border-border bg-white/60 px-3 text-sm font-medium text-muted opacity-50"
+            className="inline-flex min-h-[44px] items-center gap-1 rounded-input border border-border bg-white/60 px-3 text-sm font-medium text-muted opacity-50"
           >
             Next
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
