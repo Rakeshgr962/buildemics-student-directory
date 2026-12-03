@@ -78,10 +78,12 @@ export async function saveProfileDraftAction(input: {
     updatePayload.ai_generated_at = aiTimestamp;
   }
 
-  const { error } = await supabase
+  const { data: updated, error } = await supabase
     .from("profiles")
     .update(updatePayload)
-    .eq("id", user.id);
+    .eq("id", user.id)
+    .select("slug")
+    .maybeSingle<{ slug: string | null }>();
 
   if (error) {
     return {
@@ -92,6 +94,11 @@ export async function saveProfileDraftAction(input: {
 
   revalidatePath("/dashboard");
   revalidatePath("/dashboard/profile");
+  revalidatePath("/students");
+  revalidatePath("/sitemap.xml");
+  if (updated?.slug) {
+    revalidatePath(`/students/${updated.slug}`);
+  }
 
   return {
     ok: true,
@@ -190,6 +197,9 @@ export async function publishProfileAction(
     if (!updateError && updated) {
       revalidatePath("/dashboard");
       revalidatePath("/dashboard/profile");
+      revalidatePath("/students");
+      revalidatePath(`/students/${updated.slug}`);
+      revalidatePath("/sitemap.xml");
       return {
         ok: true,
         status: "published",
@@ -230,13 +240,15 @@ export async function unpublishProfileAction(): Promise<UnpublishProfileResult> 
     };
   }
 
-  const { error } = await supabase
+  const { data: updated, error } = await supabase
     .from("profiles")
     .update({
       status: "draft",
       is_public: false,
     })
-    .eq("id", user.id);
+    .eq("id", user.id)
+    .select("slug")
+    .maybeSingle<{ slug: string | null }>();
 
   if (error) {
     return {
@@ -247,6 +259,11 @@ export async function unpublishProfileAction(): Promise<UnpublishProfileResult> 
 
   revalidatePath("/dashboard");
   revalidatePath("/dashboard/profile");
+  revalidatePath("/students");
+  revalidatePath("/sitemap.xml");
+  if (updated?.slug) {
+    revalidatePath(`/students/${updated.slug}`);
+  }
 
   return {
     ok: true,

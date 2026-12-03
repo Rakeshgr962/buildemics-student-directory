@@ -125,9 +125,12 @@ export function Navbar({ initialUser }: NavbarProps) {
 
           <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
             <Link
-              href="/directory"
-              prefetch={false}
-              className="rounded-input px-1 py-1 text-sm font-medium text-muted transition-colors hover:text-ink"
+              href="/students"
+              className={`rounded-input px-1 py-1 text-sm font-medium transition-colors ${
+                pathname === "/students" || pathname.startsWith("/students/")
+                  ? "text-deep"
+                  : "text-muted hover:text-ink"
+              }`}
             >
               Directory
             </Link>
@@ -204,10 +207,13 @@ export function Navbar({ initialUser }: NavbarProps) {
         >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
             <Link
-              href="/directory"
-              prefetch={false}
+              href="/students"
               onClick={closeMenu}
-              className="rounded-input px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-lavender hover:text-deep"
+              className={`rounded-input px-3 py-2 text-sm font-medium transition-colors hover:bg-lavender hover:text-deep ${
+                pathname === "/students" || pathname.startsWith("/students/")
+                  ? "bg-lavender text-deep"
+                  : "text-ink"
+              }`}
             >
               Directory
             </Link>

@@ -12,6 +12,10 @@ export const metadata: Metadata = {
   title: "Profile Studio | Buildemics Student Directory",
   description:
     "Upload a PDF resume, generate a draft with AI, edit your research details, and publish with explicit consent.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 interface ProfileRow {

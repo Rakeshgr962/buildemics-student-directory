@@ -39,7 +39,7 @@ export async function updatePublicConsentAction(
     .from("profiles")
     .update(updates)
     .eq("id", user.id)
-    .select("public_consent, is_public, consent_updated_at")
+    .select("slug, public_consent, is_public, consent_updated_at")
     .single();
 
   if (error || !data) {
@@ -50,6 +50,11 @@ export async function updatePublicConsentAction(
   }
 
   revalidatePath("/dashboard");
+  revalidatePath("/students");
+  revalidatePath("/sitemap.xml");
+  if (data.slug) {
+    revalidatePath(`/students/${data.slug}`);
+  }
 
   return {
     ok: true,

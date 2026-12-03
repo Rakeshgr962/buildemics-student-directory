@@ -13,6 +13,10 @@ export const metadata: Metadata = {
   title: "Dashboard | Buildemics Student Directory",
   description:
     "Manage your Buildemics account, review profile publication status, and control directory consent.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 interface ProfileSummary {
@@ -235,9 +239,19 @@ export default async function DashboardPage() {
                 {profileCard.ctaLabel}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
-              <Button href="/#sample-profile" variant="secondary" size="sm">
-                Preview format
-              </Button>
+              {profile?.slug && isPublic ? (
+                <Button
+                  href={`/students/${encodeURIComponent(profile.slug)}`}
+                  variant="secondary"
+                  size="sm"
+                >
+                  View public profile
+                </Button>
+              ) : (
+                <Button href="/students" variant="secondary" size="sm">
+                  Browse directory
+                </Button>
+              )}
             </div>
           </Card>
         </div>

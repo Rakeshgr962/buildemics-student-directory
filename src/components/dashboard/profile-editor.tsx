@@ -1602,14 +1602,24 @@ export function ProfileEditor({
               </p>
             ) : null}
             {publishedAt && isPublic ? (
-              <p className="text-xs text-muted">
-                Published{" "}
-                {new Date(publishedAt).toLocaleString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric",
-                })}
-              </p>
+              <div className="flex flex-wrap items-center gap-3 text-xs text-muted">
+                <span>
+                  Published{" "}
+                  {new Date(publishedAt).toLocaleString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                  })}
+                </span>
+                {slug ? (
+                  <Link
+                    href={`/students/${encodeURIComponent(slug)}`}
+                    className="font-medium text-deep underline underline-offset-4 hover:text-spark"
+                  >
+                    View public profile
+                  </Link>
+                ) : null}
+              </div>
             ) : null}
           </div>
 

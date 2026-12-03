@@ -10,6 +10,10 @@ export const metadata: Metadata = {
   title: "Log in | Buildemics Student Directory",
   description:
     "Sign in to your Buildemics account to manage privacy consent and connect with PhD researchers and academic mentors.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 interface LoginPageProps {

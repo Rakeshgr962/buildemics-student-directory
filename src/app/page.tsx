@@ -106,8 +106,8 @@ export default async function HomePage() {
                     Go to dashboard
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Button>
-                  <Button href="#sample-profile" variant="secondary" size="lg">
-                    Preview profile format
+                  <Button href="/students" variant="secondary" size="lg">
+                    Browse directory
                   </Button>
                 </>
               ) : (
@@ -116,7 +116,10 @@ export default async function HomePage() {
                     Create an account
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Button>
-                  <Button href="/login" variant="secondary" size="lg">
+                  <Button href="/students" variant="secondary" size="lg">
+                    Browse directory
+                  </Button>
+                  <Button href="/login" variant="ghost" size="lg">
                     Sign in
                   </Button>
                 </>

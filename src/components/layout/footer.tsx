@@ -23,8 +23,7 @@ export function Footer() {
             className="flex flex-wrap items-center gap-6 text-sm font-medium"
           >
             <Link
-              href="/directory"
-              prefetch={false}
+              href="/students"
               className="rounded-input py-1 text-muted transition-colors hover:text-ink"
             >
               Directory

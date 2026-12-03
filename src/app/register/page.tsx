@@ -10,6 +10,10 @@ export const metadata: Metadata = {
   title: "Create Account | Buildemics Student Directory",
   description:
     "Create your Buildemics account for school students exploring research and connecting with PhD researchers and academic mentors.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 interface RegisterPageProps {
